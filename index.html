@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a35"><meta name="description" content="A magical New Year speaking game for English lessons">
+<title>Your 2027 Prediction</title>
+<style>
+:root{color-scheme:dark;--navy:#0b132b;--gold:#e9c77b;--cream:#fff3d5;--muted:#aab4ce}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 50%,#233a60 0%,#101b37 44%,#080e21 100%);min-height:100svh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffe5a6 0 1px,transparent 1.8px),radial-gradient(circle,#94bad7 0 1px,transparent 1.5px),radial-gradient(circle,#e5c78b 0 1.5px,transparent 2px);background-size:107px 137px,181px 153px,317px 263px;background-position:2px 32px,42px 70px,88px 12px;opacity:.31}
+.app{position:relative;min-height:100svh;max-width:1180px;margin:auto;padding:18px 24px 16px;display:flex;flex-direction:column;align-items:center}
+header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:13px;color:#e8c786;letter-spacing:.065em;font-weight:650}
+.tools{display:flex;gap:8px}button{font:inherit;cursor:pointer;touch-action:manipulation;transition:transform .15s,background .15s,box-shadow .15s;user-select:none}button:focus-visible{outline:3px solid #fff6cc;outline-offset:4px}button:active{transform:scale(.97)}.small{border:1px solid #b6a16e65;color:var(--cream);background:#101b34a6;border-radius:999px;padding:9px 14px;font-size:14px;display:flex;align-items:center;gap:7px}.small:hover{background:#283c58}
+main{width:100%;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:7px 0 12px;text-align:center}
+h1{font:normal clamp(33px,5.5vw,58px)/1.06 Georgia,serif;margin:3px 0 0;letter-spacing:-.04em;color:#fff1cf;text-shadow:0 0 28px #f7d38a39}h1 em{font-style:normal;color:#eac077} .subtitle{color:#c2c9df;margin:0;font-size:clamp(14px,2vw,17px)}
+.stage{position:relative;display:grid;place-items:center;isolation:isolate;perspective:1200px;width:min(335px,78vw,39svh);aspect-ratio: .76; margin:5px 0}
+.stage::before,.stage::after{content:"";position:absolute;inset:8px;border-radius:20px;background:linear-gradient(145deg,#273e65,#0d182d);border:1px solid #cca96977;z-index:-1;transform:rotate(-7deg) translateX(-11px);box-shadow:0 12px 30px #02071170}.stage::after{transform:rotate(7deg) translateX(11px)}
+.flip{width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.25,.65,.25,1);position:relative;cursor:default}.flip.flipped{transform:rotateY(180deg)}.flip.canflip{cursor:pointer}
+.face{position:absolute;inset:0;border-radius:18px;border:2px solid #dfb769;background:linear-gradient(160deg,#182e4f,#0b1732);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 45px #b6a3691c,0 16px 45px #0008;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px}
+.face::before{content:"";position:absolute;inset:7px;border:1px solid #e5c17766;border-radius:12px;pointer-events:none}.corner{position:absolute;color:var(--gold);font-size:25px;line-height:1;z-index:2}.tl{top:13px;left:13px}.tr{top:13px;right:13px}.bl{bottom:13px;left:13px}.br{bottom:13px;right:13px}
+.front{gap:9px}.front .decor{font-size:15px;letter-spacing:.5em;color:var(--gold)}.picture{width:100%;aspect-ratio:1;background-image:url('funny-cards.png');background-repeat:no-repeat;background-size:600% 400%;border-radius:8px;max-width:100%;border:1px solid #d9b36b59;background-color:#111f3a}
+.back{transform:rotateY(180deg);padding:26px 23px;gap:18px}.back .mini{font-size:26px;color:var(--gold)}.back .predict-label{color:var(--gold);letter-spacing:.14em;font:600 12px system-ui;text-transform:uppercase}.prediction{font:normal clamp(22px,3.5vw,31px)/1.25 Georgia,serif;margin:0;text-wrap:balance}.translation{font-size:14px;color:#d2daef;line-height:1.45;margin:0}.translate{color:#efd19c;background:none;border:none;border-bottom:1px solid #cfaa6680;padding:5px;font-size:13px}
+.picture.shuffling{filter:blur(19px);opacity:.50;transform:scale(.91)}.picture{transition:filter .1s,opacity .1s,transform .1s}.stage.shuffling::before,.stage.shuffling::after{border-color:#efd28b9c}.controls{width:min(460px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}.prompt{font-size:16px;line-height:1.4;color:#d0daee;min-height:23px;margin:0}.primary{border:0;border-radius:999px;min-height:54px;width:min(310px,100%);color:#1c2333;font-size:19px;font-weight:800;letter-spacing:.035em;background:linear-gradient(180deg,#fff0bd,#e8bd6c);box-shadow:0 4px 0 #a57c3f,0 9px 24px #0005;padding:13px 20px}.primary:hover{background:linear-gradient(180deg,#fff9d7,#f4cd82);box-shadow:0 4px 0 #a57c3f,0 9px 24px #dfbd6750}.count{font-size:13px;color:#aab4ce;margin:0}.footer{font-size:12px;text-align:center;color:#9daac4;padding:5px 0}
+@media(max-width:500px){.app{padding:12px 13px}header{gap:6px}.brand{font-size:11px}.small{font-size:12px;padding:8px 10px}.stage{width:min(300px,74vw,40svh)}main{gap:12px}.back{gap:13px;padding:22px 18px}.prompt{font-size:15px}.footer{font-size:11px}}
+@media(max-height:650px) and (min-width:700px){main{gap:9px}.stage{width:min(255px,43svh)}h1{font-size:38px}.primary{min-height:44px;padding:8px 22px}.app{padding:10px 24px}.footer{padding:0}}
+@media(prefers-reduced-motion:reduce){.flip,button,.picture{transition:none}.picture.shuffling{background-image:none!important;filter:none;opacity:.8;background:radial-gradient(circle,#cbaa6d,#172847 55%)}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand">🍊 А.П.ЕЛЬСИН</div><div class="tools"><button class="small" id="sound" aria-pressed="false">♫ Sound off</button><button class="small" id="reset">↻ New deck</button></div></header>
+<main>
+<h1>Your <em>2027</em> Prediction</h1>
+<div class="stage"><div class="flip" id="card">
+<div class="face front" id="front"><span class="corner tl">✧</span><span class="corner tr">✧</span><span class="corner bl">✧</span><span class="corner br">✧</span><div class="decor" aria-hidden="true">· ✦ ·</div><div class="picture" id="picture" role="img" aria-label="Mystery card"></div><div class="decor" aria-hidden="true">· ✦ ·</div></div>
+<div class="face back" id="back" aria-hidden="true"><span class="corner tl">✧</span><span class="corner tr">✧</span><span class="corner bl">✧</span><span class="corner br">✧</span><div class="mini">✦</div><div class="predict-label">Your prediction</div><p class="prediction" id="prediction"></p><button class="translate" id="translate" tabindex="-1">Show translation</button><p class="translation" id="translation" hidden></p></div>
+</div></div>
+<div class="controls"><p class="prompt" id="prompt" aria-live="polite">Start the magic and say STOP!</p><button class="primary" id="action">Start</button><p class="count" id="count">24 cards left</p></div>
+</main>
+<footer class="footer">🍊 А.П.ЕЛЬСИН | Александра Падафа</footer></div>
+<audio id="music" src="music.mp3" preload="none" loop></audio><audio id="magic" src="reveal.mp3" preload="none"></audio>
+<script>
+const cards=[
+["A banana in sunglasses", "You will be a pop star!", "Ты станешь поп-звездой!"],
+["A penguin in a scarf", "You will get a big pink scarf!", "Ты получишь большой розовый шарф!"],
+["A frog with a crown", "You will have a pet frog!", "У тебя будет домашняя лягушка!"],
+["A pizza on a skateboard", "You will have a pizza party!", "Ты устроишь вечеринку с пиццей!"],
+["A cat in a wizard hat", "You will get a magic cat!", "У тебя появится волшебный кот!"],
+["A duck in red boots", "You will get big red boots!", "Ты получишь большие красные сапоги!"],
+["A potato with headphones", "You will dance with a potato!", "Ты будешь танцевать с картошкой!"],
+["A dog with glasses", "A dog will read to you!", "Собака будет читать тебе!"],
+["A dancing carrot", "A carrot will dance with you!", "Морковка будет танцевать с тобой!"],
+["A dinosaur with ice cream", "You will get ten ice creams!", "Ты получишь десять порций мороженого!"],
+["A snowman in sunglasses", "A snowman will say hello!", "Снеговик скажет тебе «привет»!"],
+["A mouse with cheese", "A mouse will eat your lunch!", "Мышка съест твой обед!"],
+["A panda in a party hat", "You will have a panda party!", "Ты устроишь вечеринку с пандой!"],
+["A sloth with a pillow", "You will sleep all day!", "Ты будешь спать весь день!"],
+["A rabbit in a cape", "You will be a super rabbit!", "Ты станешь суперкроликом!"],
+["An octopus with socks", "You will wear socks on your hands!", "Ты будешь носить носки на руках!"],
+["A cactus with a bow", "You will get a pink bow!", "Ты получишь розовый бант!"],
+["A sheep in rain boots", "You will get four new boots!", "Ты получишь четыре новых сапога!"],
+["A monkey with oranges", "You will get ten oranges!", "Ты получишь десять апельсинов!"],
+["A chicken with a backpack", "A hen will sit in your bag!", "Курица будет сидеть в твоей сумке!"],
+["A bear with a camera", "A bear will take your photo!", "Мишка тебя сфотографирует!"],
+["A whale with a crown", "A whale will say hello!", "Кит скажет тебе «привет»!"],
+["An astronaut with a doughnut", "You will have a picnic on the Moon!", "Ты устроишь пикник на Луне!"],
+["A snail with a headband", "You will run like a snail!", "Ты будешь бегать как улитка!"]
+];
+const $=id=>document.getElementById(id);
+let remaining=[],current=0,state='idle',timer=null,enabled=false;
+function display(i,label=false){current=i;$('picture').style.backgroundPosition=(i%6*20)+'% '+(Math.floor(i/6)*100/3)+'%';$('picture').setAttribute('aria-label',label?cards[i][0]:'Mystery card')}
+function count(){ $('count').textContent=remaining.length+' '+(remaining.length===1?'card':'cards')+' left';}
+function setAction(label,prompt){$('action').textContent=label;$('prompt').textContent=prompt;}
+function random(){const list=remaining.length>1?remaining.filter(i=>i!==current):remaining; if(list.length)display(list[Math.floor(Math.random()*list.length)]);}
+function clear(){clearInterval(timer);timer=null}
+function faceDown(){ $('card').classList.remove('flipped','canflip');$('front').setAttribute('aria-hidden','false');$('back').setAttribute('aria-hidden','true');$('translate').tabIndex=-1;$('translation').hidden=true;$('translate').textContent='Show translation';}
+function reset(){clear();remaining=cards.map((_,i)=>i);state='idle';faceDown();$('picture').classList.remove('shuffling');display(0);count();setAction('Start','Start the magic and say STOP!')}
+function start(){if(!remaining.length){reset();return} faceDown();state='rolling';$('picture').classList.add('shuffling');random();timer=setInterval(random,50);setAction('STOP!','Say STOP when you are ready.')}
+function stop(){clear();state='stopped';const selected=remaining[Math.floor(Math.random()*remaining.length)];display(selected,true);$('picture').classList.remove('shuffling');$('card').classList.add('canflip');setAction('Reveal prediction','What can you see in the picture?')}
+function reveal(){state='revealed';remaining=remaining.filter(i=>i!==current);$('prediction').textContent=cards[current][1];$('translation').textContent=cards[current][2];$('card').classList.remove('canflip');$('card').classList.add('flipped');$('front').setAttribute('aria-hidden','true');$('back').setAttribute('aria-hidden','false');$('translate').tabIndex=0;count();setAction(remaining.length?'Next card':'New deck',remaining.length?'Read your prediction.':'All the magic cards have been opened!');if(enabled){$('magic').currentTime=0;$('magic').play().catch(()=>{})}}
+function action(){switch(state){case 'idle':start();break;case 'rolling':stop();break;case 'stopped':reveal();break;case 'revealed':remaining.length?start():reset();break}}
+$('action').addEventListener('click',action);$('card').addEventListener('click',()=>{if(state==='stopped')reveal()});$('reset').addEventListener('click',reset);
+$('translate').addEventListener('click',e=>{e.stopPropagation();$('translation').hidden=!$('translation').hidden;$('translate').textContent=$('translation').hidden?'Show translation':'Hide translation'});
+$('sound').addEventListener('click',()=>{enabled=!enabled;$('sound').textContent=enabled?'♫ Sound on':'♫ Sound off';$('sound').setAttribute('aria-pressed',String(enabled));$('music').volume=.23;$('magic').volume=.65;if(enabled){$('music').play().catch(()=>{enabled=false;$('sound').textContent='♫ Sound off';$('sound').setAttribute('aria-pressed','false')})}else{$('music').pause();$('magic').pause()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['BUTTON','INPUT'].includes(document.activeElement.tagName)){e.preventDefault();action()}})
+reset();
+</script>
+</body></html>
